@@ -35,7 +35,7 @@ Use Python 3.11 or newer. In PowerShell, run these commands from the project roo
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
+if (!(Test-Path .env)) { New-Item -ItemType File -Path .env | Out-Null }
 python -m uvicorn app.main:app --reload
 ```
 
@@ -43,7 +43,7 @@ Open [the web interface](http://127.0.0.1:8000/) or [the interactive API docs](h
 
 ## Configuration
 
-Use [.env.example](.env.example) as the template. Keep your local `.env` private.
+Add the settings you need to `.env` in the project root, one `NAME=value` per line. Keep this file private. Model names, fallback and timeout use the defaults below when omitted.
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
