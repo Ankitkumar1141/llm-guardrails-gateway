@@ -1,0 +1,91 @@
+:root {
+    --ink: #142735;
+    --sub: #526879;
+    --line: #dce5e8;
+    --teal: #067566;
+    --night: #102432;
+    --mint: #69e2c1;
+    --rail: 246px;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 28px; }
+body { margin: 0; background: #f3f7f8; color: var(--ink); font: 15px/1.5 "Segoe UI",system-ui,sans-serif; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.symbols, .hidden { display: none; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid #209d8c; outline-offset: 3px; }
+aside { position: fixed; inset: 0 auto 0 0; width: var(--rail); display: flex; flex-direction: column; padding: 30px 18px 24px; overflow: auto; background: var(--night); color: #c1d1db; }
+.brand, nav a, button, .row { display: flex; align-items: center; gap: 12px; }
+.brand { font-size: 16px; font-weight: 700; color: white; padding: 0 5px; letter-spacing: -.35px; gap: 8px; }
+.brand svg { width: 32px; height: 32px; color: var(--mint); }
+nav { margin: 54px 0; }
+small, dt { text-transform: uppercase; font-size: 11px; letter-spacing: 1.65px; font-weight: 700; color: var(--teal); }
+nav small { display: block; color: #93aebb; margin: 0 14px 14px; }
+nav a { border-radius: 8px; font-size: 14px; padding: 13px 14px; margin: 4px 0; font-weight: 500; }
+nav a:hover { background: #1c3646; }
+nav a[aria-current] { color: var(--mint); background: #194143; }
+nav a svg:last-child { margin-left: auto; width: 15px; }
+footer { margin-top: auto; padding: 22px 10px 0; border-top: 1px solid #304654; color: #adc0cc; font-size: 13px; }
+footer strong { color: white; }
+main { max-width: 1130px; margin-inline: max(var(--rail), calc((100% + var(--rail) - 1130px)/2)) auto; padding: 44px clamp(24px,4vw,62px); }
+h1,h2,h3,p,ol,dd { margin: 0; }
+h1 { font-size: clamp(32px,3vw,42px); letter-spacing: -1.5px; line-height: 1.2; margin: 6px 0 8px; }
+h2,label { font-size: 18px; font-weight: 650; letter-spacing: -.35px; }
+h3 { font-size: 16px; margin: 8px 0; }
+p { color: var(--sub); }
+.panel { padding: 24px 28px; border: 1px solid var(--line); border-radius: 16px; background: white; margin-top: 22px; box-shadow: 0 4px 14px #11293905; overflow-wrap: anywhere; }
+.row { justify-content: space-between; flex-wrap: wrap; }
+.count { font: 13px Consolas, monospace; color: var(--sub); }
+textarea { width: 100%; display: block; min-height: 142px; resize: vertical; font: inherit; padding: 16px; color: var(--ink); border: 1px solid #cbd7dd; border-radius: 10px; background: #f9fbfc; margin: 14px 0; }
+textarea::placeholder { color: #637988; }
+.samples { display: flex; flex-wrap: wrap; gap: 8px; }
+button { border: 1px solid var(--line); padding: 7px 13px; font: 500 13px "Segoe UI",sans-serif; background: white; color: #374f60; cursor: pointer; border-radius: 20px; }
+button:hover { border-color: #65b9ab; color: var(--teal); background: #f1fcf9; }
+.actions { border-top: 1px solid #e7eef0; padding-top: 18px; margin-top: 20px; }
+.clear { border-color: transparent; padding-left: 6px; font-size: 14px; }
+#sendButton { background: var(--teal); border: none; color: white; padding: 12px 20px; border-radius: 9px; font-size: 15px; font-weight: 600; gap: 9px; }
+#sendButton:hover { background: #03594f; }
+button:disabled { opacity: .6; cursor: wait; }
+#pipeline { background: linear-gradient(110deg,#112736,#173748); color: white; border: none; padding-bottom: 30px; }
+#pipelineState { font-size: 13px; color: #c6e2e8; }
+ol { display: grid; grid-template-columns: repeat(6,1fr); padding: 0; list-style: none; margin-top: 26px; }
+.pipeline-step { position: relative; text-align: center; color: #d0dee5; font-size: 13px; font-weight: 500; }
+.pipeline-step span { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 10px; background: #243f50; border: 1px solid #496474; border-radius: 14px; }
+.pipeline-step:not(:last-child)::after { content: ""; position: absolute; height: 1px; width: calc(100% - 60px); left: calc(50% + 30px); top: 22px; background: #476374; }
+.pipeline-step.success { color: var(--mint); }
+.pipeline-step.blocked { color: #ff9b9b; }
+.pipeline-step.warning { color: #ffce7c; }
+.pipeline-step:is(.success,.blocked,.warning) span { border-color: currentColor; background: #122835; }
+.status,.note { margin-top: 18px; border-radius: 10px; padding: 14px 18px; font-size: 14px; background: #e3ecf0; }
+.status.success,.safe-badge { background: #d8f6ec; color: #065e4e; }
+.status.blocked { background: #fde4e3; color: #982f30; }
+.status.error,.safe-badge.warning { background: #fff1d6; color: #834308; }
+.safe-badge { padding: 5px 10px; border-radius: 8px; font-size: 13px; }
+dl,.guide-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin: 18px 0 0; }
+#responseText { white-space: pre-wrap; margin-top: 18px; }
+#providerDetails,dd { margin-top: 8px; font-size: 14px; }
+#guide { margin-top: 36px; }
+article { padding: 20px; background: white; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; }
+article svg { color: var(--teal); }
+
+@media (max-width: 950px) {
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+    aside { display: contents; }
+    .brand,nav,footer { background: var(--night); }
+    .brand { padding: 16px 20px 8px; }
+    nav { display: flex; flex-wrap: wrap; padding: 0 12px 10px; margin: 0; color: #cfdee6; }
+    nav small,nav a svg:last-child { display: none; }
+    nav a { padding: 9px; gap: 6px; font-size: 13px; }
+    footer { order: 1; padding: 16px 20px; }
+    main { margin: 0; padding: 24px 18px; }
+}
+@media (max-width: 700px) {
+    nav { display: grid; grid-template-columns: 1fr 1fr; }
+    .panel { padding: 18px; }
+    .guide-grid,dl { grid-template-columns: 1fr; }
+    ol { grid-template-columns: 1fr; gap: 14px; }
+    .pipeline-step { display: flex; align-items: center; gap: 12px; }
+    .pipeline-step span { margin: 0; width: 36px; height: 36px; border-radius: 10px; }
+    .pipeline-step:not(:last-child)::after { height: 10px; width: 1px; left: 18px; top: 38px; }
+    .samples button { font-size: 12px; padding: 7px 10px; }
+}
