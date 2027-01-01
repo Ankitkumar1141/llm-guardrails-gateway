@@ -70,7 +70,7 @@ def check_output(output: str) -> dict:
     # --------------------------------------------------------
     # 1. Empty output
     # --------------------------------------------------------
-    if not output or not output.strip():
+    if not output or not normalize_text(output).strip():
         return {
             "allowed": False,
             "category": "EMPTY_OUTPUT",
