@@ -108,8 +108,7 @@ def check_output(output: str) -> dict:
             "message": "A social security number was detected in the model output."
         }
 
-    card_match = CREDIT_CARD_PATTERN.search(output)
-    if card_match and _passes_luhn(card_match.group()):
+    if any(_passes_luhn(match.group()) for match in CREDIT_CARD_PATTERN.finditer(output)):
         return {
             "allowed": False,
             "category": "PII_CREDIT_CARD",
