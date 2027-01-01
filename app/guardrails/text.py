@@ -96,6 +96,6 @@ def extract_base64_decodings(text: str, min_length: int = 16) -> list[str]:
             decoded = base64.b64decode(token, validate=True).decode("utf-8")
         except (binascii.Error, ValueError, UnicodeDecodeError):
             continue
-        if decoded.isprintable():
+        if all(ch.isprintable() or ch in "\r\n\t" for ch in decoded):
             decoded_texts.append(decoded)
     return decoded_texts
